@@ -1,0 +1,231 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1000">
+  <defs>
+    <style>
+      .title { font-family: Arial, sans-serif; font-size: 24px; font-weight: bold; fill: #232F3E; }
+      .subtitle { font-family: Arial, sans-serif; font-size: 16px; font-weight: bold; fill: #232F3E; }
+      .text { font-family: Arial, sans-serif; font-size: 13px; fill: #232F3E; }
+      .small-text { font-family: Arial, sans-serif; font-size: 11px; fill: #232F3E; }
+      .component-box { fill: #FF9900; stroke: #232F3E; stroke-width: 2; }
+      .device-box { fill: #879196; stroke: #232F3E; stroke-width: 2; }
+      .platform-box { fill: #1F8F4E; stroke: #232F3E; stroke-width: 2; }
+      .cloud-box { fill: #527FFF; stroke: #232F3E; stroke-width: 2; }
+      .connector-line { stroke: #232F3E; stroke-width: 2; fill: none; }
+      .arrow { fill: #232F3E; }
+      .layer-bg { fill: #F0F0F0; stroke: #CCCCCC; stroke-width: 1; }
+    </style>
+    <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <polygon points="0 0, 10 3, 0 6" class="arrow" />
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="700" y="30" class="title" text-anchor="middle">AWS IoT SiteWise Edge アーキテクチャ</text>
+
+  <!-- Layer 1: Edge Devices -->
+  <rect x="50" y="60" width="450" height="200" class="layer-bg" rx="5"/>
+  <text x="70" y="85" class="subtitle">1. Edge側デバイス (データソース)</text>
+  
+  <!-- OPC-UA Server -->
+  <rect x="70" y="100" width="120" height="60" class="device-box" rx="5"/>
+  <text x="130" y="125" class="text" text-anchor="middle">OPC-UA</text>
+  <text x="130" y="142" class="text" text-anchor="middle">サーバー</text>
+  
+  <!-- Modbus TCP -->
+  <rect x="210" y="100" width="120" height="60" class="device-box" rx="5"/>
+  <text x="270" y="125" class="text" text-anchor="middle">Modbus TCP</text>
+  <text x="270" y="142" class="text" text-anchor="middle">デバイス</text>
+  
+  <!-- EtherNet/IP -->
+  <rect x="350" y="100" width="120" height="60" class="device-box" rx="5"/>
+  <text x="410" y="125" class="text" text-anchor="middle">EtherNet/IP</text>
+  <text x="410" y="142" class="text" text-anchor="middle">デバイス</text>
+  
+  <!-- MQTT Broker/Devices -->
+  <rect x="70" y="180" width="120" height="60" class="device-box" rx="5"/>
+  <text x="130" y="205" class="text" text-anchor="middle">MQTT</text>
+  <text x="130" y="222" class="text" text-anchor="middle">ブローカー/デバイス</text>
+  
+  <!-- Other Protocols -->
+  <rect x="210" y="180" width="260" height="60" class="device-box" rx="5"/>
+  <text x="340" y="205" class="text" text-anchor="middle">その他100以上のプロトコル</text>
+  <text x="340" y="222" class="small-text" text-anchor="middle">(Litmus Edge統合経由)</text>
+
+  <!-- Layer 2: SiteWise Edge Hardware -->
+  <rect x="50" y="280" width="450" height="100" class="layer-bg" rx="5"/>
+  <text x="70" y="305" class="subtitle">2. SiteWise Edge ハードウェア</text>
+  
+  <rect x="70" y="320" width="400" height="45" class="device-box" rx="5"/>
+  <text x="270" y="340" class="text" text-anchor="middle">産業用PC / ゲートウェイ / AWS Outposts / AWS Snow Family</text>
+
+  <!-- Layer 3: AWS IoT Greengrass Platform -->
+  <rect x="50" y="400" width="450" height="100" class="layer-bg" rx="5"/>
+  <text x="70" y="425" class="subtitle">3. AWS IoT Greengrass V2 プラットフォーム</text>
+  
+  <rect x="70" y="440" width="400" height="45" class="platform-box" rx="5"/>
+  <text x="270" y="460" class="text" text-anchor="middle" fill="white">AWS IoT Greengrass V2 ランタイム環境</text>
+
+  <!-- Layer 4: Greengrass Components -->
+  <rect x="50" y="520" width="450" height="300" class="layer-bg" rx="5"/>
+  <text x="70" y="545" class="subtitle">4. Greengrass コンポーネント (ソフトウェアスタック)</text>
+  
+  <!-- Data Collection Components -->
+  <text x="70" y="570" class="text" font-weight="bold">データ収集:</text>
+  
+  <rect x="70" y="580" width="180" height="50" class="component-box" rx="5"/>
+  <text x="160" y="600" class="small-text" text-anchor="middle">OPC-UA Collector</text>
+  <text x="160" y="616" class="small-text" text-anchor="middle">SiteWiseEdgeCollectorOpcua</text>
+  
+  <rect x="270" y="580" width="180" height="50" class="component-box" rx="5"/>
+  <text x="360" y="600" class="small-text" text-anchor="middle">Modbus TCP Adapter</text>
+  <text x="360" y="616" class="small-text" text-anchor="middle">ModbusTCP Connector</text>
+  
+  <rect x="70" y="645" width="180" height="50" class="component-box" rx="5"/>
+  <text x="160" y="665" class="small-text" text-anchor="middle">MQTT Collector</text>
+  <text x="160" y="681" class="small-text" text-anchor="middle">MQTT-enabled Gateway</text>
+  
+  <rect x="270" y="645" width="180" height="50" class="component-box" rx="5"/>
+  <text x="360" y="665" class="small-text" text-anchor="middle">Partner Collectors</text>
+  <text x="360" y="681" class="small-text" text-anchor="middle">Litmus Edge等</text>
+  
+  <!-- Processing Component -->
+  <text x="70" y="720" class="text" font-weight="bold">エッジ処理:</text>
+  
+  <rect x="70" y="730" width="380" height="50" class="component-box" rx="5"/>
+  <text x="260" y="748" class="text" text-anchor="middle">IoT SiteWise Processor</text>
+  <text x="260" y="765" class="small-text" text-anchor="middle">変換・集約・メトリクス計算 (SiteWiseEdgeProcessor)</text>
+  
+  <!-- Publishing Component -->
+  <rect x="70" y="790" width="380" height="15" class="component-box" rx="5"/>
+  
+  <text x="550" y="715" class="text" font-weight="bold">クラウド送信:</text>
+  
+  <rect x="550" y="730" width="380" height="50" class="component-box" rx="5"/>
+  <text x="740" y="748" class="text" text-anchor="middle">IoT SiteWise Publisher</text>
+  <text x="740" y="765" class="small-text" text-anchor="middle">データ送信・バッファリング・再送制御 (SiteWiseEdgePublisher)</text>
+
+  <!-- Layer 5: Cloud Services -->
+  <rect x="550" y="60" width="800" height="200" class="layer-bg" rx="5"/>
+  <text x="570" y="85" class="subtitle">5. AWS クラウドサービス</text>
+  
+  <!-- Main SiteWise Service -->
+  <rect x="570" y="100" width="180" height="140" class="cloud-box" rx="5"/>
+  <text x="660" y="125" class="text" text-anchor="middle" fill="white" font-weight="bold">AWS IoT SiteWise</text>
+  <text x="660" y="150" class="small-text" text-anchor="middle" fill="white">• アセット管理</text>
+  <text x="660" y="168" class="small-text" text-anchor="middle" fill="white">• 時系列データストア</text>
+  <text x="660" y="186" class="small-text" text-anchor="middle" fill="white">• モデリング</text>
+  <text x="660" y="204" class="small-text" text-anchor="middle" fill="white">• クエリ・分析</text>
+  <text x="660" y="222" class="small-text" text-anchor="middle" fill="white">• 可視化</text>
+  
+  <!-- IoT Core -->
+  <rect x="770" y="100" width="160" height="70" class="cloud-box" rx="5"/>
+  <text x="850" y="125" class="text" text-anchor="middle" fill="white" font-weight="bold">AWS IoT Core</text>
+  <text x="850" y="145" class="small-text" text-anchor="middle" fill="white">MQTTメッセージング</text>
+  <text x="850" y="160" class="small-text" text-anchor="middle" fill="white">デバイス管理</text>
+  
+  <!-- Other AWS Services -->
+  <rect x="950" y="100" width="160" height="70" class="cloud-box" rx="5"/>
+  <text x="1030" y="125" class="text" text-anchor="middle" fill="white" font-weight="bold">その他サービス</text>
+  <text x="1030" y="145" class="small-text" text-anchor="middle" fill="white">S3, Analytics</text>
+  <text x="1030" y="160" class="small-text" text-anchor="middle" fill="white">ML, Timestream等</text>
+  
+  <!-- IoT Greengrass Cloud -->
+  <rect x="770" y="185" width="160" height="55" class="cloud-box" rx="5"/>
+  <text x="850" y="207" class="text" text-anchor="middle" fill="white" font-weight="bold">IoT Greengrass</text>
+  <text x="850" y="225" class="small-text" text-anchor="middle" fill="white">デプロイ管理</text>
+  
+  <!-- Monitoring -->
+  <rect x="950" y="185" width="160" height="55" class="cloud-box" rx="5"/>
+  <text x="1030" y="207" class="text" text-anchor="middle" fill="white" font-weight="bold">CloudWatch</text>
+  <text x="1030" y="225" class="small-text" text-anchor="middle" fill="white">監視・アラーム</text>
+
+  <!-- Connection Lines -->
+  <!-- Devices to Hardware -->
+  <path d="M 130 160 L 130 320" class="connector-line" marker-end="url(#arrowhead)"/>
+  <path d="M 270 160 L 270 320" class="connector-line" marker-end="url(#arrowhead)"/>
+  <path d="M 410 160 L 410 320" class="connector-line" marker-end="url(#arrowhead)"/>
+  <path d="M 130 240 L 130 320" class="connector-line" marker-end="url(#arrowhead)"/>
+  <path d="M 340 240 L 340 320" class="connector-line" marker-end="url(#arrowhead)"/>
+  
+  <!-- Hardware to Greengrass -->
+  <path d="M 270 365 L 270 440" class="connector-line" marker-end="url(#arrowhead)"/>
+  
+  <!-- Greengrass to Components -->
+  <path d="M 270 485 L 270 580" class="connector-line" marker-end="url(#arrowhead)"/>
+  
+  <!-- Components to Processing -->
+  <path d="M 160 630 L 200 730" class="connector-line" marker-end="url(#arrowhead)"/>
+  <path d="M 360 630 L 320 730" class="connector-line" marker-end="url(#arrowhead)"/>
+  <path d="M 160 695 L 200 730" class="connector-line" marker-end="url(#arrowhead)"/>
+  <path d="M 360 695 L 320 730" class="connector-line" marker-end="url(#arrowhead)"/>
+  
+  <!-- Processing to Publishing -->
+  <path d="M 450 755 L 550 755" class="connector-line" marker-end="url(#arrowhead)"/>
+  
+  <!-- Publishing to Cloud -->
+  <path d="M 740 730 L 660 240" class="connector-line" marker-end="url(#arrowhead)" stroke-width="3" stroke="#FF9900"/>
+  <path d="M 760 730 L 820 170" class="connector-line" marker-end="url(#arrowhead)"/>
+  <path d="M 780 730 L 1000 170" class="connector-line" marker-end="url(#arrowhead)"/>
+  
+  <!-- Greengrass to Cloud Management -->
+  <path d="M 470 462 L 770 212" class="connector-line" marker-end="url(#arrowhead)" stroke-dasharray="5,5"/>
+  
+  <!-- SiteWise to Other Services -->
+  <path d="M 750 170 L 770 140" class="connector-line" marker-end="url(#arrowhead)" stroke-dasharray="3,3"/>
+  <path d="M 750 170 L 950 140" class="connector-line" marker-end="url(#arrowhead)" stroke-dasharray="3,3"/>
+  <path d="M 660 240 L 850 240" class="connector-line" marker-end="url(#arrowhead)" stroke-dasharray="3,3"/>
+  <path d="M 660 240 L 1030 240" class="connector-line" marker-end="url(#arrowhead)" stroke-dasharray="3,3"/>
+
+  <!-- Legend -->
+  <rect x="550" y="290" width="800" height="145" class="layer-bg" rx="5"/>
+  <text x="570" y="315" class="subtitle">主要な連携方式</text>
+  
+  <text x="570" y="340" class="text" font-weight="bold">Edge → Cloud:</text>
+  <text x="570" y="360" class="small-text">• データ送信: HTTPS over TLS 1.2+ (IoT SiteWise Publisher経由)</text>
+  <text x="570" y="378" class="small-text">• デバイス認証: X.509証明書ベースの相互認証</text>
+  <text x="570" y="396" class="small-text">• データバッファリング: 接続断時のローカルキャッシュ・自動再送</text>
+  
+  <text x="570" y="420" class="text" font-weight="bold">Cloud → Edge:</text>
+  <text x="570" y="440" class="small-text">• 管理・デプロイ: AWS IoT Greengrass経由でコンポーネントを配信</text>
+  <text x="570" y="458" class="small-text">• 設定同期: アセットモデルとダッシュボードを10分毎に自動同期</text>
+  
+  <text x="950" y="340" class="text" font-weight="bold">プロトコルサポート:</text>
+  <text x="950" y="360" class="small-text">• ネイティブ: OPC-UA, Modbus TCP, EtherNet/IP, MQTT</text>
+  <text x="950" y="378" class="small-text">• パートナー統合: Litmus Edge経由で100+追加プロトコル</text>
+  <text x="950" y="396" class="small-text">  (Allen-Bradley, Beckhoff, Fanuc, Mitsubishi等)</text>
+
+  <!-- Additional Notes -->
+  <rect x="550" y="460" width="800" height="360" class="layer-bg" rx="5"/>
+  <text x="570" y="485" class="subtitle">補足情報・特徴</text>
+  
+  <text x="570" y="510" class="text" font-weight="bold">ハードウェア要件:</text>
+  <text x="570" y="528" class="small-text">• サポートOS: Linux (Ubuntu推奨), Windows</text>
+  <text x="570" y="544" class="small-text">• Java 8以上 (Modbus使用時)</text>
+  <text x="570" y="560" class="small-text">• 最小スペック: 2コアCPU, 4GB RAM, 20GB ストレージ</text>
+  
+  <text x="570" y="585" class="text" font-weight="bold">Greengrassコンポーネントの役割:</text>
+  <text x="570" y="603" class="small-text">• コレクター: 産業用プロトコルでデータを収集</text>
+  <text x="570" y="619" class="small-text">• プロセッサー: エッジでの変換・メトリクス計算・集約処理</text>
+  <text x="570" y="635" class="small-text">• パブリッシャー: クラウドへの安全なデータ送信とバッファ管理</text>
+  
+  <text x="570" y="660" class="text" font-weight="bold">エッジ処理の利点:</text>
+  <text x="570" y="678" class="small-text">• レイテンシ削減: ローカルでのリアルタイム処理・意思決定</text>
+  <text x="570" y="694" class="small-text">• 帯域幅最適化: データ集約後のみクラウドに送信</text>
+  <text x="570" y="710" class="small-text">• オフライン運用: インターネット接続なしでもデータ収集・処理継続</text>
+  <text x="570" y="726" class="small-text">• セキュリティ: 機密データをエッジで処理し、必要なデータのみクラウドへ</text>
+  
+  <text x="570" y="751" class="text" font-weight="bold">データパック (オプション機能):</text>
+  <text x="570" y="769" class="small-text">• データ収集パック: OPC-UAサーバーからの収集・クラウドエクスポート</text>
+  <text x="570" y="785" class="small-text">• データ処理パック: エッジでのアセットモデルベース処理 (x86のみ)</text>
+  
+  <text x="570" y="810" class="text" font-weight="bold">統合サービス:</text>
+  <text x="570" y="828" class="small-text">• 可視化: SiteWise Monitor, Grafana統合</text>
+  <text x="570" y="844" class="small-text">• AI/ML: Lookout for Equipment (予知保全)</text>
+  <text x="570" y="860" class="small-text">• 分析: Amazon Timestream, QuickSight</text>
+  <text x="570" y="876" class="small-text">• アラーム: CloudWatch統合</text>
+
+  <!-- Footer -->
+  <text x="700" y="980" class="small-text" text-anchor="middle" fill="#666">
+    AWS IoT SiteWise Edge - 産業データの収集・処理・管理のための統合ソリューション
+  </text>
+</svg>

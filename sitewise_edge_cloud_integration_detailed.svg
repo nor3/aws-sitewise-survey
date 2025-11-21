@@ -1,0 +1,303 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1100">
+  <defs>
+    <style>
+      .title { font-family: Arial, sans-serif; font-size: 24px; font-weight: bold; fill: #232F3E; }
+      .subtitle { font-family: Arial, sans-serif; font-size: 18px; font-weight: bold; fill: #232F3E; }
+      .section-title { font-family: Arial, sans-serif; font-size: 14px; font-weight: bold; fill: #232F3E; }
+      .text { font-family: Arial, sans-serif; font-size: 12px; fill: #232F3E; }
+      .small-text { font-family: Arial, sans-serif; font-size: 10px; fill: #232F3E; }
+      .tiny-text { font-family: Arial, sans-serif; font-size: 9px; fill: #232F3E; }
+      .component-box { fill: #FF9900; stroke: #232F3E; stroke-width: 2; }
+      .sdk-box { fill: #4A90E2; stroke: #232F3E; stroke-width: 2; }
+      .cloud-service { fill: #527FFF; stroke: #232F3E; stroke-width: 2; }
+      .storage-service { fill: #3B8E57; stroke: #232F3E; stroke-width: 2; }
+      .edge-box { fill: #879196; stroke: #232F3E; stroke-width: 2; }
+      .connector-line { stroke: #232F3E; stroke-width: 2; fill: none; }
+      .data-flow { stroke: #FF6B00; stroke-width: 3; fill: none; }
+      .arrow { fill: #232F3E; }
+      .data-arrow { fill: #FF6B00; }
+      .layer-bg { fill: #F5F5F5; stroke: #CCCCCC; stroke-width: 1; }
+      .highlight-box { fill: #FFF3CD; stroke: #856404; stroke-width: 2; stroke-dasharray: 5,5; }
+    </style>
+    <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <polygon points="0 0, 10 3, 0 6" class="arrow" />
+    </marker>
+    <marker id="data-arrowhead" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <polygon points="0 0, 10 3, 0 6" class="data-arrow" />
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="800" y="30" class="title" text-anchor="middle">AWS IoT SiteWise Edge → Cloud データ送信方式（詳細版）</text>
+  <text x="800" y="55" class="text" text-anchor="middle" fill="#666">サービス・SDK・クライアントレベルでの連携パターン</text>
+
+  <!-- Edge Layer -->
+  <rect x="50" y="80" width="700" height="960" class="layer-bg" rx="5"/>
+  <text x="70" y="105" class="subtitle">SiteWise Edge (Greengrass V2)</text>
+
+  <!-- Route 1: Direct SiteWise Publisher -->
+  <rect x="70" y="120" width="660" height="110" class="highlight-box" rx="5"/>
+  <text x="80" y="140" class="section-title">ルート1: 専用Publisher (推奨・デフォルト)</text>
+  
+  <rect x="80" y="150" width="200" height="70" class="component-box" rx="5"/>
+  <text x="180" y="170" class="text" text-anchor="middle" font-weight="bold">IoT SiteWise Publisher</text>
+  <text x="180" y="188" class="small-text" text-anchor="middle">コンポーネント:</text>
+  <text x="180" y="202" class="tiny-text" text-anchor="middle">aws.iot.SiteWiseEdgePublisher</text>
+  <text x="180" y="216" class="tiny-text" text-anchor="middle">使用SDK: SiteWise API SDK</text>
+  
+  <rect x="320" y="150" width="180" height="70" class="sdk-box" rx="5"/>
+  <text x="410" y="170" class="text" text-anchor="middle" fill="white" font-weight="bold">API呼び出し</text>
+  <text x="410" y="190" class="small-text" text-anchor="middle" fill="white">BatchPutAssetPropertyValue</text>
+  <text x="410" y="206" class="tiny-text" text-anchor="middle" fill="white">プロトコル: HTTPS/TLS 1.2+</text>
+  <text x="410" y="218" class="tiny-text" text-anchor="middle" fill="white">認証: X.509証明書</text>
+
+  <rect x="540" y="150" width="180" height="70" class="cloud-service" rx="5"/>
+  <text x="630" y="175" class="text" text-anchor="middle" fill="white" font-weight="bold">AWS IoT SiteWise</text>
+  <text x="630" y="193" class="small-text" text-anchor="middle" fill="white">時系列データストア</text>
+  <text x="630" y="208" class="tiny-text" text-anchor="middle" fill="white">アセットプロパティ管理</text>
+  
+  <path d="M 280 185 L 320 185" class="data-flow" marker-end="url(#data-arrowhead)"/>
+  <path d="M 500 185 L 540 185" class="data-flow" marker-end="url(#data-arrowhead)"/>
+
+  <!-- Route 2: Stream Manager -->
+  <rect x="70" y="250" width="660" height="340" class="highlight-box" rx="5"/>
+  <text x="80" y="270" class="section-title">ルート2: Stream Manager (汎用データストリーム処理)</text>
+  
+  <rect x="80" y="280" width="180" height="70" class="component-box" rx="5"/>
+  <text x="170" y="300" class="text" text-anchor="middle" font-weight="bold">Stream Manager</text>
+  <text x="170" y="318" class="small-text" text-anchor="middle">コンポーネント:</text>
+  <text x="170" y="332" class="tiny-text" text-anchor="middle">aws.greengrass.StreamManager</text>
+  <text x="170" y="344" class="tiny-text" text-anchor="middle">SDK: StreamManagerClient</text>
+  
+  <!-- Stream Manager Destinations -->
+  <!-- IoT Analytics -->
+  <rect x="290" y="280" width="160" height="50" class="sdk-box" rx="5"/>
+  <text x="370" y="298" class="small-text" text-anchor="middle" fill="white" font-weight="bold">IoTAnalyticsConfig</text>
+  <text x="370" y="312" class="tiny-text" text-anchor="middle" fill="white">API: BatchPutMessage</text>
+  <text x="370" y="324" class="tiny-text" text-anchor="middle" fill="white">SDK: IoT Analytics SDK</text>
+  
+  <rect x="480" y="280" width="170" height="50" class="cloud-service" rx="5"/>
+  <text x="565" y="298" class="small-text" text-anchor="middle" fill="white" font-weight="bold">IoT Analytics</text>
+  <text x="565" y="315" class="tiny-text" text-anchor="middle" fill="white">チャネル → データセット</text>
+  
+  <!-- Kinesis Data Streams -->
+  <rect x="290" y="340" width="160" height="50" class="sdk-box" rx="5"/>
+  <text x="370" y="358" class="small-text" text-anchor="middle" fill="white" font-weight="bold">KinesisConfig</text>
+  <text x="370" y="372" class="tiny-text" text-anchor="middle" fill="white">API: PutRecords</text>
+  <text x="370" y="384" class="tiny-text" text-anchor="middle" fill="white">SDK: Kinesis SDK</text>
+  
+  <rect x="480" y="340" width="170" height="50" class="cloud-service" rx="5"/>
+  <text x="565" y="358" class="small-text" text-anchor="middle" fill="white" font-weight="bold">Kinesis Data Streams</text>
+  <text x="565" y="375" class="tiny-text" text-anchor="middle" fill="white">リアルタイムストリーム</text>
+  
+  <!-- IoT SiteWise -->
+  <rect x="290" y="400" width="160" height="50" class="sdk-box" rx="5"/>
+  <text x="370" y="418" class="small-text" text-anchor="middle" fill="white" font-weight="bold">IoTSiteWiseConfig</text>
+  <text x="370" y="432" class="tiny-text" text-anchor="middle" fill="white">API: BatchPutAssetPropertyValue</text>
+  
+  <rect x="480" y="400" width="170" height="50" class="cloud-service" rx="5"/>
+  <text x="565" y="418" class="small-text" text-anchor="middle" fill="white" font-weight="bold">IoT SiteWise</text>
+  <text x="565" y="435" class="tiny-text" text-anchor="middle" fill="white">アセットプロパティ</text>
+  
+  <!-- S3 -->
+  <rect x="290" y="460" width="160" height="50" class="sdk-box" rx="5"/>
+  <text x="370" y="478" class="small-text" text-anchor="middle" fill="white" font-weight="bold">S3ExportTaskExecutorConfig</text>
+  <text x="370" y="492" class="tiny-text" text-anchor="middle" fill="white">API: PutObject</text>
+  <text x="370" y="504" class="tiny-text" text-anchor="middle" fill="white">SDK: S3 SDK</text>
+  
+  <rect x="480" y="460" width="170" height="50" class="storage-service" rx="5"/>
+  <text x="565" y="478" class="small-text" text-anchor="middle" fill="white" font-weight="bold">Amazon S3</text>
+  <text x="565" y="495" class="tiny-text" text-anchor="middle" fill="white">オブジェクトストレージ</text>
+  
+  <path d="M 260 305 L 290 305" class="data-flow" marker-end="url(#data-arrowhead)"/>
+  <path d="M 450 305 L 480 305" class="data-flow" marker-end="url(#data-arrowhead)"/>
+  <path d="M 260 365 L 290 365" class="data-flow" marker-end="url(#data-arrowhead)"/>
+  <path d="M 450 365 L 480 365" class="data-flow" marker-end="url(#data-arrowhead)"/>
+  <path d="M 260 425 L 290 425" class="data-flow" marker-end="url(#data-arrowhead)"/>
+  <path d="M 450 425 L 480 425" class="data-flow" marker-end="url(#data-arrowhead)"/>
+  <path d="M 260 485 L 290 485" class="data-flow" marker-end="url(#data-arrowhead)"/>
+  <path d="M 450 485 L 480 485" class="data-flow" marker-end="url(#data-arrowhead)"/>
+  
+  <text x="80" y="540" class="tiny-text" fill="#666">特徴: バッファリング、リトライ、優先度制御、バッチ処理</text>
+  <text x="80" y="555" class="tiny-text" fill="#666">利用言語: Java, Python, Node.js SDK</text>
+  <text x="80" y="570" class="tiny-text" fill="#666">要件: StreamManagerコンポーネント、70MB+ RAM</text>
+
+  <!-- Route 3: Firehose Component -->
+  <rect x="70" y="610" width="660" height="100" class="highlight-box" rx="5"/>
+  <text x="80" y="630" class="section-title">ルート3: Firehose Component (大容量ストリーミング)</text>
+  
+  <rect x="80" y="640" width="160" height="60" class="component-box" rx="5"/>
+  <text x="160" y="660" class="text" text-anchor="middle" font-weight="bold">Firehose Component</text>
+  <text x="160" y="678" class="small-text" text-anchor="middle">コンポーネント:</text>
+  <text x="160" y="692" class="tiny-text" text-anchor="middle">aws.greengrass.KinesisFirehose</text>
+  
+  <rect x="270" y="640" width="160" height="60" class="sdk-box" rx="5"/>
+  <text x="350" y="660" class="small-text" text-anchor="middle" fill="white" font-weight="bold">Firehose SDK</text>
+  <text x="350" y="677" class="tiny-text" text-anchor="middle" fill="white">API: PutRecord / PutRecordBatch</text>
+  <text x="350" y="692" class="tiny-text" text-anchor="middle" fill="white">トピック: kinesisfirehose/message</text>
+  
+  <rect x="460" y="640" width="120" height="60" class="cloud-service" rx="5"/>
+  <text x="520" y="658" class="small-text" text-anchor="middle" fill="white" font-weight="bold">Data Firehose</text>
+  <text x="520" y="676" class="tiny-text" text-anchor="middle" fill="white">配信ストリーム</text>
+  <text x="520" y="692" class="tiny-text" text-anchor="middle" fill="white">変換・バッファリング</text>
+  
+  <rect x="610" y="640" width="110" height="60" class="storage-service" rx="5"/>
+  <text x="665" y="658" class="small-text" text-anchor="middle" fill="white" font-weight="bold">S3/Redshift</text>
+  <text x="665" y="676" class="tiny-text" text-anchor="middle" fill="white">OpenSearch</text>
+  <text x="665" y="692" class="tiny-text" text-anchor="middle" fill="white">Iceberg対応</text>
+  
+  <path d="M 240 670 L 270 670" class="data-flow" marker-end="url(#data-arrowhead)"/>
+  <path d="M 430 670 L 460 670" class="data-flow" marker-end="url(#data-arrowhead)"/>
+  <path d="M 580 670 L 610 670" class="data-flow" marker-end="url(#data-arrowhead)"/>
+
+  <!-- Route 4: IoT Core Rules -->
+  <rect x="70" y="730" width="660" height="90" class="highlight-box" rx="5"/>
+  <text x="80" y="750" class="section-title">ルート4: IoT Core Rules (ルールベースルーティング)</text>
+  
+  <rect x="80" y="760" width="140" height="50" class="component-box" rx="5"/>
+  <text x="150" y="778" class="text" text-anchor="middle" font-weight="bold">Custom Component</text>
+  <text x="150" y="796" class="tiny-text" text-anchor="middle">MQTT Publish</text>
+  <text x="150" y="808" class="tiny-text" text-anchor="middle">IoT Core SDK</text>
+  
+  <rect x="250" y="760" width="140" height="50" class="cloud-service" rx="5"/>
+  <text x="320" y="778" class="small-text" text-anchor="middle" fill="white" font-weight="bold">AWS IoT Core</text>
+  <text x="320" y="796" class="tiny-text" text-anchor="middle" fill="white">Rules Engine</text>
+  <text x="320" y="808" class="tiny-text" text-anchor="middle" fill="white">MQTT Broker</text>
+  
+  <rect x="420" y="760" width="140" height="50" class="sdk-box" rx="5"/>
+  <text x="490" y="778" class="small-text" text-anchor="middle" fill="white" font-weight="bold">SiteWise Action</text>
+  <text x="490" y="796" class="tiny-text" text-anchor="middle" fill="white">BatchPutAssetPropertyValue</text>
+  
+  <rect x="590" y="760" width="130" height="50" class="cloud-service" rx="5"/>
+  <text x="655" y="778" class="small-text" text-anchor="middle" fill="white" font-weight="bold">IoT SiteWise</text>
+  <text x="655" y="796" class="tiny-text" text-anchor="middle" fill="white">or 他のサービス</text>
+  
+  <path d="M 220 785 L 250 785" class="data-flow" marker-end="url(#data-arrowhead)"/>
+  <path d="M 390 785 L 420 785" class="data-flow" marker-end="url(#data-arrowhead)"/>
+  <path d="M 560 785 L 590 785" class="data-flow" marker-end="url(#data-arrowhead)"/>
+
+  <!-- Route 5: Custom Lambda/Component -->
+  <rect x="70" y="840" width="660" height="90" class="highlight-box" rx="5"/>
+  <text x="80" y="860" class="section-title">ルート5: カスタムコンポーネント (柔軟な統合)</text>
+  
+  <rect x="80" y="870" width="150" height="50" class="component-box" rx="5"/>
+  <text x="155" y="888" class="text" text-anchor="middle" font-weight="bold">Lambda/Custom</text>
+  <text x="155" y="906" class="tiny-text" text-anchor="middle">Python/Java/Node.js</text>
+  
+  <rect x="260" y="870" width="180" height="50" class="sdk-box" rx="5"/>
+  <text x="350" y="888" class="small-text" text-anchor="middle" fill="white" font-weight="bold">AWS SDK (Boto3/SDK v2)</text>
+  <text x="350" y="906" class="tiny-text" text-anchor="middle" fill="white">任意のAWSサービスAPI呼び出し</text>
+  
+  <rect x="470" y="870" width="240" height="50" class="cloud-service" rx="5"/>
+  <text x="590" y="888" class="small-text" text-anchor="middle" fill="white" font-weight="bold">任意のAWSサービス</text>
+  <text x="590" y="906" class="tiny-text" text-anchor="middle" fill="white">DynamoDB, Lambda, SNS, SQS, Timestream等</text>
+  
+  <path d="M 230 895 L 260 895" class="data-flow" marker-end="url(#data-arrowhead)"/>
+  <path d="M 440 895 L 470 895" class="data-flow" marker-end="url(#data-arrowhead)"/>
+
+  <!-- Route 6: Pre-built Components -->
+  <rect x="70" y="950" width="660" height="80" class="highlight-box" rx="5"/>
+  <text x="80" y="970" class="section-title">ルート6: その他のビルトインコンポーネント</text>
+  
+  <rect x="80" y="980" width="130" height="40" class="component-box" rx="5"/>
+  <text x="145" y="998" class="small-text" text-anchor="middle" font-weight="bold">CloudWatch</text>
+  <text x="145" y="1012" class="tiny-text" text-anchor="middle">aws.greengrass.Cloudwatch</text>
+  
+  <rect x="230" y="980" width="100" height="40" class="sdk-box" rx="5"/>
+  <text x="280" y="998" class="tiny-text" text-anchor="middle" fill="white">PutMetricData</text>
+  
+  <rect x="350" y="980" width="100" height="40" class="cloud-service" rx="5"/>
+  <text x="400" y="1002" class="small-text" text-anchor="middle" fill="white">CloudWatch</text>
+  
+  <rect x="470" y="980" width="100" height="40" class="component-box" rx="5"/>
+  <text x="520" y="998" class="small-text" text-anchor="middle" font-weight="bold">SNS</text>
+  <text x="520" y="1012" class="tiny-text" text-anchor="middle">aws.greengrass.SNS</text>
+  
+  <rect x="590" y="980" width="130" height="40" class="cloud-service" rx="5"/>
+  <text x="655" y="1002" class="small-text" text-anchor="middle" fill="white">Amazon SNS</text>
+  
+  <path d="M 210 1000 L 230 1000" class="connector-line" marker-end="url(#arrowhead)" stroke-width="1.5"/>
+  <path d="M 330 1000 L 350 1000" class="connector-line" marker-end="url(#arrowhead)" stroke-width="1.5"/>
+  <path d="M 570 1000 L 590 1000" class="connector-line" marker-end="url(#arrowhead)" stroke-width="1.5"/>
+
+  <!-- Cloud Services Legend -->
+  <rect x="800" y="80" width="750" height="960" class="layer-bg" rx="5"/>
+  <text x="820" y="105" class="subtitle">クラウド側サービス詳細</text>
+
+  <!-- Service 1: IoT SiteWise -->
+  <rect x="820" y="120" width="710" height="130" fill="#E8F4F8" stroke="#527FFF" stroke-width="2" rx="5"/>
+  <text x="830" y="140" class="section-title">AWS IoT SiteWise</text>
+  <text x="830" y="160" class="small-text">• API: BatchPutAssetPropertyValue</text>
+  <text x="830" y="177" class="small-text">• 入力: Asset ID/Property ID または Property Alias</text>
+  <text x="830" y="194" class="small-text">• データ形式: タイムスタンプ・品質・値のTQV形式</text>
+  <text x="830" y="211" class="small-text">• ストレージ: ホット/ウォーム/コールドの3階層</text>
+  <text x="830" y="228" class="small-text">• 利用ケース: 産業データの時系列管理、アセット階層モデリング</text>
+  <text x="830" y="245" class="tiny-text" fill="#666">エンドポイント例: https://iotsitewise.[region].amazonaws.com</text>
+
+  <!-- Service 2: Data Firehose -->
+  <rect x="820" y="260" width="710" height="140" fill="#E8F4F8" stroke="#527FFF" stroke-width="2" rx="5"/>
+  <text x="830" y="280" class="section-title">Amazon Data Firehose</text>
+  <text x="830" y="300" class="small-text">• 配信先: S3, Redshift, OpenSearch, HTTP Endpoint</text>
+  <text x="830" y="317" class="small-text">• 新機能: S3テーブル (Apache Iceberg形式) 直接配信対応</text>
+  <text x="830" y="334" class="small-text">• データ変換: Lambda関数による変換、フォーマット変換</text>
+  <text x="830" y="351" class="small-text">• バッファリング: サイズ/時間ベース (1-128MB, 60-900秒)</text>
+  <text x="830" y="368" class="small-text">• 圧縮: GZIP, Snappy, ZIP, Parquet, ORC</text>
+  <text x="830" y="385" class="small-text">• 利用ケース: 大容量データレイク構築、リアルタイム分析基盤</text>
+  <text x="830" y="395" class="tiny-text" fill="#666">※Icebergテーブル: スキーマ進化、ACID、タイムトラベル対応</text>
+
+  <!-- Service 3: Stream Manager Details -->
+  <rect x="820" y="410" width="710" height="160" fill="#E8F4F8" stroke="#4A90E2" stroke-width="2" rx="5"/>
+  <text x="830" y="430" class="section-title">Greengrass Stream Manager (詳細)</text>
+  <text x="830" y="450" class="small-text" font-weight="bold">SDK構成:</text>
+  <text x="850" y="467" class="tiny-text">• StreamManagerClient: ストリーム作成・管理</text>
+  <text x="850" y="481" class="tiny-text">• MessageStreamDefinition: ストリームプロパティ定義</text>
+  <text x="850" y="495" class="tiny-text">• ExportDefinition: エクスポート設定 (宛先、優先度、バッチサイズ等)</text>
+  <text x="850" y="509" class="tiny-text">• 各種Config: IoTAnalyticsConfig, KinesisConfig, IoTSiteWiseConfig, S3ExportTaskExecutorConfig</text>
+  <text x="830" y="528" class="small-text" font-weight="bold">機能:</text>
+  <text x="850" y="545" class="tiny-text">• ローカルストレージ管理 (永続化、保持ポリシー)</text>
+  <text x="850" y="559" class="tiny-text">• 優先度制御、バンドウィズ管理、リトライ制御</text>
+  <text x="850" y="565" class="tiny-text" fill="#666">SDK: Python, Java, Node.js | 要件: 70MB+ RAM</text>
+
+  <!-- Service 4: IoT Core Integration -->
+  <rect x="820" y="580" width="710" height="110" fill="#E8F4F8" stroke="#527FFF" stroke-width="2" rx="5"/>
+  <text x="830" y="600" class="section-title">AWS IoT Core Rules Engine</text>
+  <text x="830" y="620" class="small-text">• SQL構文でMQTTメッセージをフィルタ・変換</text>
+  <text x="830" y="637" class="small-text">• アクション: SiteWise, Kinesis, S3, Lambda, DynamoDB等20+サービス</text>
+  <text x="830" y="654" class="small-text">• Basic Ingest: MQTT経由の直接取り込み (コスト削減)</text>
+  <text x="830" y="671" class="small-text">• 利用ケース: ルールベースのデータルーティング、イベント駆動処理</text>
+  <text x="830" y="685" class="tiny-text" fill="#666">例: SELECT * FROM 'sensor/+/data' WHERE temperature > 50</text>
+
+  <!-- Service 5: Custom Integration -->
+  <rect x="820" y="700" width="710" height="110" fill="#E8F4F8" stroke="#4A90E2" stroke-width="2" rx="5"/>
+  <text x="830" y="720" class="section-title">カスタムコンポーネント統合 (AWS SDK)</text>
+  <text x="830" y="740" class="small-text">• SDK: Boto3 (Python), AWS SDK for Java/JavaScript/Go等</text>
+  <text x="830" y="757" class="small-text">• 統合可能サービス: すべてのAWSサービス (200+)</text>
+  <text x="830" y="774" class="small-text">• 例: DynamoDB (NoSQL), Timestream (時系列DB), Lambda (サーバーレス)</text>
+  <text x="830" y="791" class="small-text">• 認証: Greengrass Device Role (IAM) / X.509証明書</text>
+  <text x="830" y="805" class="tiny-text" fill="#666">柔軟性が高いが、実装・保守コストも高い</text>
+
+  <!-- Comparison Table -->
+  <rect x="820" y="820" width="710" height="210" fill="#FFF9E6" stroke="#856404" stroke-width="2" rx="5"/>
+  <text x="830" y="840" class="section-title">送信方式の比較と選択ガイド</text>
+  
+  <text x="840" y="865" class="tiny-text" font-weight="bold">ルート1 (SiteWise Publisher):</text>
+  <text x="850" y="880" class="tiny-text">✓ SiteWise専用、最も簡単・推奨 | バッファリング・リトライ内蔵 | 産業データに最適</text>
+  
+  <text x="840" y="900" class="tiny-text" font-weight="bold">ルート2 (Stream Manager):</text>
+  <text x="850" y="915" class="tiny-text">✓ 複数宛先対応、高度な制御 | ローカル処理・優先度制御 | 柔軟性高い</text>
+  
+  <text x="840" y="935" class="tiny-text" font-weight="bold">ルート3 (Firehose):</text>
+  <text x="850" y="950" class="tiny-text">✓ 大容量データレイク構築 | Iceberg対応 | 変換・圧縮機能 | S3統合に最適</text>
+  
+  <text x="840" y="970" class="tiny-text" font-weight="bold">ルート4 (IoT Core Rules):</text>
+  <text x="850" y="985" class="tiny-text">✓ ルールベースルーティング | イベント駆動 | 複数サービス連携 | Basic Ingest対応</text>
+  
+  <text x="840" y="1005" class="tiny-text" font-weight="bold">ルート5 (カスタム):</text>
+  <text x="850" y="1020" class="tiny-text">✓ 完全な柔軟性 | 任意のAWSサービス | 高度な処理ロジック | 保守コスト高</text>
+
+  <!-- Footer -->
+  <text x="800" y="1080" class="tiny-text" text-anchor="middle" fill="#666">
+    推奨: 基本はルート1、複雑な処理はルート2、大容量データレイクはルート3を組み合わせ
+  </text>
+</svg>

@@ -1,0 +1,119 @@
+graph TB
+    subgraph Edge["🔧 SiteWise Edge (Greengrass V2)"]
+        direction TB
+        
+        subgraph Route1["📍 ルート1: SiteWise Publisher (推奨)"]
+            Publisher["IoT SiteWise Publisher<br/>aws.iot.SiteWiseEdgePublisher"]
+            SDK1["SiteWise API SDK<br/>BatchPutAssetPropertyValue<br/>HTTPS/TLS 1.2+"]
+            Publisher --> SDK1
+        end
+        
+        subgraph Route2["📍 ルート2: Stream Manager (汎用)"]
+            StreamMgr["Stream Manager<br/>aws.greengrass.StreamManager<br/>StreamManagerClient SDK"]
+            
+            subgraph SM_Configs["Export Configurations"]
+                IoTAConfig["IoTAnalyticsConfig<br/>BatchPutMessage"]
+                KinesisConfig["KinesisConfig<br/>PutRecords"]
+                SWConfig["IoTSiteWiseConfig<br/>BatchPutAssetPropertyValue"]
+                S3Config["S3ExportTaskExecutorConfig<br/>PutObject"]
+            end
+            
+            StreamMgr --> IoTAConfig
+            StreamMgr --> KinesisConfig
+            StreamMgr --> SWConfig
+            StreamMgr --> S3Config
+        end
+        
+        subgraph Route3["📍 ルート3: Firehose Component"]
+            FirehoseComp["Firehose Component<br/>aws.greengrass.KinesisFirehose"]
+            FirehoseSDK["Firehose SDK<br/>PutRecord/PutRecordBatch<br/>Topic: kinesisfirehose/message"]
+            FirehoseComp --> FirehoseSDK
+        end
+        
+        subgraph Route4["📍 ルート4: IoT Core Rules"]
+            CustomComp1["Custom Component<br/>MQTT Publish<br/>IoT Core SDK"]
+            IoTCore["AWS IoT Core<br/>Rules Engine<br/>MQTT Broker"]
+            RulesAction["Rules Actions<br/>SQL変換<br/>20+ Actions"]
+            CustomComp1 --> IoTCore
+            IoTCore --> RulesAction
+        end
+        
+        subgraph Route5["📍 ルート5: Custom Component"]
+            CustomComp2["Lambda/Custom Component<br/>Python/Java/Node.js"]
+            AWSSDK["AWS SDK<br/>Boto3/SDK v2<br/>任意のサービスAPI"]
+            CustomComp2 --> AWSSDK
+        end
+        
+        subgraph Route6["📍 ルート6: Built-in Components"]
+            CW["CloudWatch Component<br/>aws.greengrass.Cloudwatch<br/>PutMetricData"]
+            SNS["SNS Component<br/>aws.greengrass.SNS<br/>Publish"]
+        end
+    end
+    
+    subgraph Cloud["☁️ AWS Cloud Services"]
+        direction TB
+        
+        subgraph SiteWise_Services["AWS IoT SiteWise"]
+            SW1["時系列データストア<br/>アセット管理<br/>TQV形式"]
+        end
+        
+        subgraph Analytics_Services["Analytics & Streaming"]
+            IoTA["IoT Analytics<br/>チャネル→データセット<br/>高度な分析"]
+            Kinesis["Kinesis Data Streams<br/>リアルタイムストリーム<br/>集約・処理"]
+        end
+        
+        subgraph Storage_Services["Storage & Data Lake"]
+            S3["Amazon S3<br/>オブジェクトストレージ<br/>長期保存"]
+            Firehose["Data Firehose<br/>配信ストリーム<br/>変換・バッファリング"]
+            Iceberg["S3 Tables<br/>Apache Iceberg<br/>ACID/Schema Evolution"]
+        end
+        
+        subgraph Other_Services["その他のサービス"]
+            DDB["DynamoDB<br/>NoSQL"]
+            TS["Timestream<br/>時系列DB"]
+            Lambda["Lambda<br/>サーバーレス"]
+            CWS["CloudWatch<br/>監視・ログ"]
+            SNSS["SNS<br/>通知"]
+        end
+    end
+    
+    %% Route 1 Connections
+    SDK1 ==>|"HTTPS/TLS<br/>X.509認証"| SW1
+    
+    %% Route 2 Connections
+    IoTAConfig ==>|"API Call"| IoTA
+    KinesisConfig ==>|"API Call"| Kinesis
+    SWConfig ==>|"API Call"| SW1
+    S3Config ==>|"API Call"| S3
+    
+    %% Route 3 Connections
+    FirehoseSDK ==>|"API Call"| Firehose
+    Firehose ==>|"配信"| S3
+    Firehose ==>|"配信"| Iceberg
+    
+    %% Route 4 Connections
+    RulesAction ==>|"Action"| SW1
+    RulesAction ==>|"Action"| Kinesis
+    RulesAction ==>|"Action"| Lambda
+    RulesAction ==>|"Action"| DDB
+    
+    %% Route 5 Connections
+    AWSSDK ==>|"API Call"| DDB
+    AWSSDK ==>|"API Call"| TS
+    AWSSDK ==>|"API Call"| Lambda
+    AWSSDK ==>|"API Call"| SNSS
+    
+    %% Route 6 Connections
+    CW ==>|"Metrics"| CWS
+    SNS ==>|"Messages"| SNSS
+    
+    %% Styling
+    classDef edgeComponent fill:#FF9900,stroke:#232F3E,stroke-width:2px,color:#fff
+    classDef sdkBox fill:#4A90E2,stroke:#232F3E,stroke-width:2px,color:#fff
+    classDef cloudService fill:#527FFF,stroke:#232F3E,stroke-width:2px,color:#fff
+    classDef storageService fill:#3B8E57,stroke:#232F3E,stroke-width:2px,color:#fff
+    
+    class Publisher,StreamMgr,FirehoseComp,CustomComp1,CustomComp2,CW,SNS edgeComponent
+    class SDK1,IoTAConfig,KinesisConfig,SWConfig,S3Config,FirehoseSDK,IoTCore,RulesAction,AWSSDK sdkBox
+    class SW1,IoTA,Kinesis,Firehose,DDB,TS,Lambda,CWS,SNSS cloudService
+    class S3,Iceberg storageService
